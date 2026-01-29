@@ -71,6 +71,14 @@ GUESSING() {
 }
 
 END_GAME() {
-echo "End Game"
+PRE_BEST_GAME=$($PSQL "SELECT best_game FROM number_guess WHERE username='$USERNAME'")
+
+if [[ -z $PRE_BEST_GAME || $GUESS_COUNT -lt $PRE_BEST_GAME  ]]
+then
+  NEW_BEST_GAME=$($PSQL "UPDATE number_guess SET best_game=$GUESS_COUNT WHERE username='$USERNAME'")
+fi
+
+NEW_GAMES_PLAYED=$(( GAMES_PLAYED + 1 ))
+UPDATE_GAMES_PLAYED=$($PSQL "UPDATE number_guess SET games_played=$NEW_GAMES_PLAYED WHERE username='$USERNAME'")
 }
 MAIN
