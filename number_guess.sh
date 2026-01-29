@@ -44,30 +44,33 @@ GUESSING
 }
 
 GUESSING() {
-  echo "$GUESS"
-   if [[ ! $GUESS =~ ^[0-9]+$ ]]
-   then
-    echo "That is not an integer, guess again:"
-    read GUESS
-    GUESS_COUNT=$(( GUESS_COUNT + 1 ))
-    GUESSING
-  elif [[ $GUESS -gt $SECRET_NUM ]]
+  while [[ $GUESS -ne $SECRET_NUM ]]
+  do
+    if [[ ! $GUESS =~ ^[0-9]+$ ]]
+    then
+      echo "That is not an integer, guess again:"
+      read GUESS
+      GUESS_COUNT=$(( GUESS_COUNT + 1 ))
+    elif [[ $GUESS -gt $SECRET_NUM ]]
+    then
+      echo "It's lower than that, guess again:"
+      read GUESS
+      GUESS_COUNT=$(( GUESS_COUNT + 1 ))
+    elif [[ $GUESS -lt $SECRET_NUM ]]
+    then
+      echo "It's higher than that, guess again:"
+      read GUESS
+      GUESS_COUNT=$(( GUESS_COUNT + 1 ))
+    fi
+  done
+  if [[ $GUESS -eq $SECRET_NUM ]]
   then
-    echo "It's lower than that, guess again:"
-    read GUESS
-    GUESS_COUNT=$(( GUESS_COUNT + 1 ))
-    GUESSING
+    echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUM. Nice job!"
+    END_GAME
   fi
-  #if $GUESS < $SECRET_NUM
-    # echo "It's higher than that, guess again:"
-    # read $GUESS
-    # GUESS_COUNT = $GUESS_COUNT + 1
-    # goto GUESSING $SECRET_NUM $GUESS
-  # if $GUESS == $SECRET_NUM
-      #goto END_GAME $GUESS_COUNT $SECRET_NUM
 }
 
-# END_GAME(){
-  # echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUM. Nice job!"
-#}
+END_GAME() {
+echo "End Game"
+}
 MAIN
