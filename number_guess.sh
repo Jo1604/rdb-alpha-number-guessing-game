@@ -37,25 +37,27 @@ do
 done
 
 echo "Guess the secret number between 1 and 1000:"
-read $GUESS
+read GUESS
 GUESS_COUNT=$((1))
 
 GUESSING
 }
 
 GUESSING() {
+  echo "$GUESS"
    if [[ ! $GUESS =~ ^[0-9]+$ ]]
    then
     echo "That is not an integer, guess again:"
-    read $GUESS
+    read GUESS
+    GUESS_COUNT=$(( GUESS_COUNT + 1 ))
+    GUESSING
+  elif [[ $GUESS -gt $SECRET_NUM ]]
+  then
+    echo "It's lower than that, guess again:"
+    read GUESS
     GUESS_COUNT=$(( GUESS_COUNT + 1 ))
     GUESSING
   fi
-  # if $GUESS > $SECRET_NUM
-    # echo "It's lower than that, guess again:"
-    # read $GUESS
-    # GUESS_COUNT = $GUESS_COUNT + 1
-    # goto GUESSING $SECRET_NUM $GUESS
   #if $GUESS < $SECRET_NUM
     # echo "It's higher than that, guess again:"
     # read $GUESS
